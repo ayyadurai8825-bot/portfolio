@@ -25,3 +25,21 @@ const sectionObserver = new IntersectionObserver(
 );
 
 sections.forEach((section) => sectionObserver.observe(section));
+
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+        const target = document.querySelector(link.getAttribute('href'));
+
+        if (!target) {
+            return;
+        }
+
+        event.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        const menu = document.querySelector('#menu');
+        if (menu && menu.classList.contains('show') && window.bootstrap) {
+            bootstrap.Collapse.getOrCreateInstance(menu).hide();
+        }
+    });
+});
